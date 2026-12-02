@@ -1,26 +1,28 @@
 import type { ReactNode } from "react";
-import { cn } from "../../lib/utils";
+import { Link } from "react-router-dom";
 
-const variants = {
-  gold: "bg-primary text-primary-foreground hover:opacity-90",
-  outline: "border border-primary/60 text-primary hover:bg-primary/10",
-};
+import { buttonClasses, type ButtonVariant } from "./button-styles";
 
 type ButtonProps = {
   children: ReactNode;
-  variant?: keyof typeof variants;
+  variant?: ButtonVariant;
   className?: string;
+  to?: string;
 };
 
-export function Button({ children, variant = "gold", className }: ButtonProps) {
+export function Button({ children, variant = "gold", className, to }: ButtonProps) {
+  const classes = buttonClasses(variant, className);
+
+  if (to) {
+    return (
+      <Link to={to} className={classes}>
+        {children}
+      </Link>
+    );
+  }
+
   return (
-    <button
-      className={cn(
-        "rounded-lg px-6 py-3 font-semibold transition-colors",
-        variants[variant],
-        className,
-      )}
-    >
+    <button type="button" className={classes}>
       {children}
     </button>
   );

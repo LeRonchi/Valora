@@ -1,12 +1,9 @@
-import { SiteLayout } from "./components/layout/site-layout";
-import Home from "./pages/home";
+import { RouterProvider } from "react-router-dom";
+
+import { router } from "./router";
 
 function App() {
-  return (
-    <SiteLayout>
-      <Home />
-    </SiteLayout>
-  )
+  return <RouterProvider router={router} />;
 }
 
 export default App;

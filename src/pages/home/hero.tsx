@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 
+import { WhatsAppButton } from "../../components/common/whatsapp-button";
 import { Button } from "../../components/common/button";
 import { siteConfig } from "../../lib/site-config";
 
@@ -35,8 +36,10 @@ export function Hero() {
           </p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-            <Button>Fale pelo WhatsApp</Button>
-            <Button variant="outline">Solicite um orçamento</Button>
+            <WhatsAppButton />
+            <Button variant="outline" to="/contato">
+              Solicite um orçamento
+            </Button>
           </div>
         </div>
 

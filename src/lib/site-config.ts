@@ -1,11 +1,19 @@
 /* Fonte única de verdade do site. */
 import {
   BadgeCheck,
+  Briefcase,
+  Building2,
   CalendarCheck,
+  Eye,
   FolderOpen,
+  Handshake,
+  Landmark,
+  ListChecks,
   MessageSquare,
   ScrollText,
+  ShieldCheck,
   Sparkles,
+  Store,
   type LucideIcon,
 } from "lucide-react";
 
@@ -17,7 +25,10 @@ export const siteConfig = {
     "Contabilidade digital para MEI, Simples Nacional e Lucro Presumido. Atendimento próximo, linguagem clara e rotina contábil em dia.",
   whatsappNumber: "5500000000000",
   email: "contato@valora.com.br",
+  instagram: "https://www.instagram.com/valorabatepapo_contabil",
   officeHours: "Segunda a sexta, das 9h às 18h (horário de Brasília)",
+    // Dado provisório: trocar pelo registro real antes de publicar.
+  professionalRegistration: "CRC-XX 000000/O (dado provisório)",
 };
 
 export type NavItem = { label: string; to: string };
@@ -33,6 +44,8 @@ export type ServiceCategory = {
   id: string;
   title: string;
   summary: string;
+  description: string;
+  icon: LucideIcon;
   items: string[];
 };
 
@@ -41,19 +54,28 @@ export const serviceCategories: ServiceCategory[] = [
     id: "mei",
     title: "MEI",
     summary: "Obrigações em dia para quem está começando sozinho.",
+    description:
+      "Para o microempreendedor individual que quer manter o CNPJ regular sem se perder em prazos e guias.",
+    icon: Store,
     items: [
       "Orientação sobre obrigações e regularização",
       "Apoio com DAS e declaração anual",
       "Orientação sobre emissão de notas fiscais",
+      "Desenquadramento e migração, quando aplicável",
     ],
   },
   {
     id: "simples-nacional",
     title: "Simples Nacional",
     summary: "A rotina contábil e fiscal da sua empresa organizada.",
+    description:
+      "Para empresas optantes pelo Simples que precisam de rotina contábil e fiscal em dia, com acompanhamento próximo.",
+    icon: Building2,
     items: [
       "Rotinas contábeis e fiscais",
       "Apuração de impostos e obrigações acessórias",
+      "Orientação sobre notas fiscais",
+      "Departamento pessoal, quando contratado",
       "Análise e planejamento tributário",
     ],
   },
@@ -61,10 +83,28 @@ export const serviceCategories: ServiceCategory[] = [
     id: "lucro-presumido",
     title: "Lucro Presumido",
     summary: "Escrituração, tributos e relatórios com acompanhamento técnico.",
+    description:
+      "Para empresas com apuração mais complexa, que precisam de escrituração completa e relatórios para decidir.",
+    icon: Landmark,
     items: [
       "Escrituração contábil",
+      "Apuração de tributos federais, estaduais e municipais, conforme a atividade",
       "Entrega de obrigações acessórias",
       "Relatórios e demonstrações contábeis",
+      "Departamento pessoal e planejamento tributário, conforme o contrato",
+    ],
+  },
+  {
+    id: "outros-servicos",
+    title: "Outros serviços",
+    summary: "Abertura, regularização e consultoria para o seu momento.",
+    description:
+      "Para quem está abrindo, mudando ou encerrando uma empresa, ou precisa regularizar pendências.",
+    icon: Briefcase,
+    items: [
+      "Abertura, alteração e encerramento de empresas",
+      "Regularização cadastral e fiscal",
+      "Consultoria contábil e tributária",
     ],
   },
 ];
@@ -147,11 +187,13 @@ export const benefits: Benefit[] = [
   },
 ];
 
-export type Founder ={
+export type Founder = {
   name: string;
   role: string;
   initials: string;
   bio: string;
+  education: string;
+  experience: string;
 };
 
 // Dados provisórios: trocar pelos nomes, registros e textos reais antes de publicar.
@@ -160,12 +202,66 @@ export const founders: Founder[] = [
     name: "Nome da fundadora 1",
     role: "Contadora responsável",
     initials: "F1",
-    bio: "Texto provisório. Aqui entram a formação, a experiência e o jeito de atender de cada fundadora",
+    bio: "Texto provisório. Aqui entra o jeito de atender de cada fundadora.",
+    education: "Texto provisório: graduação e especializações.",
+    experience: "Texto provisório: tempo de atuação e áreas de experiência.",
   },
   {
     name: "Nome da fundadora 2",
     role: "Contadora responsável",
     initials: "F2",
-    bio: "Texto provisório. Aqui entram a formação, a experiência e o jeito de atender de cada fundadora.",
+    bio: "Texto provisório. Aqui entra o jeito de atender de cada fundadora.",
+    education: "Texto provisório: graduação e especializações.",
+    experience: "Texto provisório: tempo de atuação e áreas de experiência.",
+  },
+];
+
+export type Value = {
+  title: string;
+  description: string;
+  icon: LucideIcon;
+};
+
+export const values: Value[] = [
+  {
+    title: "Clareza",
+    description: "Explicamos cada obrigação e cada número em linguagem simples.",
+    icon: Eye,
+  },
+  {
+    title: "Proximidade",
+    description: "Você sabe quem cuida do seu caso e consegue falar direto com essa pessoa.",
+    icon: Handshake,
+  },
+  {
+    title: "Responsabilidade",
+    description: "Trabalhamos dentro da lei, com sigilo e sem promessa de resultado garantido.",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Organização",
+    description: "Prazos, documentos e rotinas acompanhados mês a mês.",
+    icon: ListChecks,
+  },
+];
+
+export type Step = { title: string; description: string };
+
+export const methodology: Step[] = [
+  {
+    title: "Primeiro contato",
+    description: "Você fala conosco pelo WhatsApp ou pelo formulário e conta o seu momento.",
+  },
+  {
+    title: "Entendimento do caso",
+    description: "Conversamos sobre a sua empresa, o enquadramento atual e as suas dúvidas.",
+  },
+  {
+    title: "Proposta clara",
+    description: "Enviamos uma proposta com escopo e valor definidos por escrito.",
+  },
+  {
+    title: "Rotina mensal",
+    description: "Passamos a acompanhar prazos, impostos e documentos, com comunicação direta.",
   },
 ];

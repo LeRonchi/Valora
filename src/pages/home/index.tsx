@@ -1,5 +1,5 @@
 import { FaqSection } from "./faq-section";
-import { FinalCta } from "./final-cta";
+import { FinalCta } from "../../components/sections/final-cta";
 import { FoundersSection } from "./founders-section";
 import { Hero } from "./hero";
 import { ServicesPreview } from "./services-preview";
