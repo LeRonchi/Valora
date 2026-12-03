@@ -10,6 +10,7 @@ com atendimento próximo e linguagem clara para MEI, Simples Nacional e Lucro Pr
 - [React](https://react.dev) + [TypeScript](https://www.typescriptlang.org)
 - [Vite](https://vitejs.dev)
 - [Tailwind CSS](https://tailwindcss.com) (v3)
+- [React Router](https://reactrouter.com)
 - [Lucide](https://lucide.dev) (ícones)
 
 ## Como rodar no seu computador
@@ -46,50 +47,82 @@ Abra o endereço mostrado no terminal (normalmente `http://localhost:5173`).
 ```
 src/
 ├── components/
-│   ├── common/              # Peças reutilizáveis
+│   ├── common/
 │   │   ├── brand-logo.tsx
-│   │   ├── button.tsx
+│   │   ├── button.tsx            # Botão ou link com aparência de botão
+│   │   ├── button-styles.ts      # Classes compartilhadas pelos botões
+│   │   ├── founder-card.tsx
 │   │   ├── section-heading.tsx
-│   │   └── service-card.tsx
-│   └── layout/              # Estrutura fixa da página
-│       ├── site-header.tsx  # Cabeçalho com menu do celular
-│       ├── site-footer.tsx  # Rodapé em 3 colunas
-│       └── site-layout.tsx  # Moldura: cabeçalho + conteúdo + rodapé
+│   │   ├── service-card.tsx
+│   │   └── whatsapp-button.tsx   # Abre o WhatsApp com mensagem pronta
+│   ├── layout/
+│   │   ├── site-header.tsx       # Cabeçalho com menu do celular
+│   │   ├── site-footer.tsx
+│   │   └── site-layout.tsx       # Cabeçalho + <Outlet /> + rodapé
+│   └── sections/
+│       └── final-cta.tsx         # Chamada final (Home e Sobre)
+├── hooks/
+│   └── use-page-meta.ts          # Título e descrição de cada página
 ├── lib/
-│   ├── site-config.ts       # Todo o conteúdo editável do site
-│   └── utils.ts             # Função cn (junta classes do Tailwind)
-├── App.tsx                  # Monta a página
-├── index.css                # Cores da marca e classe .section-shell
-└── main.tsx                 # Ponto de entrada
+│   ├── site-config.ts            # Todo o conteúdo editável
+│   ├── utils.ts                  # Função cn (junta classes do Tailwind)
+│   └── whatsapp.ts               # Monta o link do WhatsApp
+├── pages/
+│   ├── home/
+│   ├── servicos/
+│   ├── sobre/
+│   ├── contato/                  # Formulário de orçamento (envia pelo WhatsApp)
+│   ├── politica-de-privacidade/  # Texto em policy-sections.ts
+│   └── not-found/
+├── router.tsx                    # Mapa de rotas
+├── App.tsx
+├── index.css                     # Cores da marca e classe .section-shell
+└── main.tsx
 ```
 
 ## Como editar o conteúdo
 
-Textos, contatos, menu e serviços ficam em **`src/lib/site-config.ts`**.
-Ao alterar um valor nesse arquivo, o site inteiro se atualiza. Por exemplo,
-um novo item em `navigation` aparece no cabeçalho e no rodapé.
+Textos, contatos, menu, serviços, perguntas frequentes e fundadoras ficam em
+**`src/lib/site-config.ts`**. Ao alterar um valor nesse arquivo, o site inteiro se
+atualiza. Por exemplo, um novo item em `navigation` aparece no cabeçalho e no rodapé,
+e um novo serviço aparece na Home, na página Serviços e no formulário de contato.
+
+O texto da política de privacidade fica em
+**`src/pages/politica-de-privacidade/policy-sections.ts`**.
 
 ## Identidade visual
 
 | Cor                 | Uso                  |
 | ------------------- | -------------------- |
 | Dourado `#C9A646`   | Destaques e botões   |
-| Preto `#0B0B0B`     | Fundos escuros       |
-| Off-white `#F5F2EA` | Fundo claro          |
+| Preto `#0A0A0A`     | Fundos escuros       |
+| Off-white `#F5F2EB` | Fundo claro          |
 
 As cores são variáveis em `src/index.css` e ficam registradas em `tailwind.config.ts`.
 Fontes: **Manrope** (títulos) e **Inter** (textos).
+
+## Antes de publicar
+
+Estes itens ainda são provisórios e precisam ser trocados pelos dados reais:
+
+- [ ] Número de WhatsApp (`whatsappNumber` em `site-config.ts`)
+- [ ] E-mail de contato
+- [ ] Registro profissional (CRC)
+- [ ] Nomes, formação e experiência das fundadoras
+- [ ] Razão social e CNPJ na política de privacidade
+- [ ] Revisão profissional do texto da política de privacidade
+- [ ] Favicon da Valora (hoje é o padrão do Vite)
 
 ## Andamento
 
 - [x] Ambiente, Tailwind e cores da marca
 - [x] Conteúdo centralizado em `site-config.ts`
-- [x] Peças reutilizáveis (botão, título de seção, cartão, logo)
-- [x] Cabeçalho, rodapé e moldura `SiteLayout`
-- [ ] Páginas e rotas (Início, Serviços, Sobre, Contato, Privacidade)
-- [ ] Seções da página inicial (benefícios, fundadoras, perguntas frequentes)
-- [ ] Botão de WhatsApp
-- [ ] Formulário de orçamento
-- [ ] SEO e medição de cliques
-- [ ] Número de WhatsApp, e-mail e dados reais da Valora
-- [ ] Publicação do site
+- [x] Peças reutilizáveis e layout (cabeçalho, rodapé)
+- [x] Rotas e navegação (React Router)
+- [x] Página inicial, Serviços e Sobre
+- [x] Botão de WhatsApp e formulário de contato
+- [x] Política de privacidade (texto-base)
+- [x] Título e descrição por página
+- [ ] Dados reais da Valora
+- [ ] Imagem de prévia, `canonical` e domínio definitivo
+- [ ] Publicação

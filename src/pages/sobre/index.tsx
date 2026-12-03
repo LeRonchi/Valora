@@ -1,3 +1,4 @@
+import { usePageMeta } from "../../hooks/use-page-meta";
 import { ImageIcon } from "lucide-react";
 
 import { FounderCard } from "../../components/common/founder-card";
@@ -6,6 +7,12 @@ import { FinalCta } from "../../components/sections/final-cta";
 import { founders, methodology, siteConfig, values } from "../../lib/site-config";
 
 function Sobre() {
+  usePageMeta({
+    title: "Sobre nós",
+    description:
+      "Conheça as contadoras, os valores e o jeito de atender da Valora Contabilidade Digital.",
+  });
+
   return (
     <>
       {/* Propósito e valores */}

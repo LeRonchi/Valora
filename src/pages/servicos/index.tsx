@@ -1,9 +1,16 @@
+import { usePageMeta } from "../../hooks/use-page-meta";
 import { Button } from "../../components/common/button";
 import { SectionHeading } from "../../components/common/section-heading";
 import { serviceCategories } from "../../lib/site-config";
 import { ServiceCategoryBlock } from "./service-category-block";
 
 function Servicos() {
+  usePageMeta({
+    title: "Serviços",
+    description:
+      "Contabilidade para MEI, Simples Nacional e Lucro Presumido, além de abertura, regularização e consultoria.",
+  });
+
   return (
     <>
       <section className="section-shell py-16 sm:py-24">

@@ -1,3 +1,4 @@
+import { usePageMeta } from "../../hooks/use-page-meta";
 import { Clock, Mail } from "lucide-react";
 
 import { SectionHeading } from "../../components/common/section-heading";
@@ -6,6 +7,11 @@ import { siteConfig } from "../../lib/site-config";
 import { QuoteForm } from "./quote-form";
 
 function Contato() {
+  usePageMeta({
+    title: "Contato",
+    description: "Conte o seu momento e receba uma proposta. A conversa continua pelo WhatsApp.",
+  });
+
   return (
     <section className="section-shell py-16 sm:py-24">
       <SectionHeading

@@ -4,8 +4,12 @@ import { FoundersSection } from "./founders-section";
 import { Hero } from "./hero";
 import { ServicesPreview } from "./services-preview";
 import { WhyValora } from "./why-valora";
+import { usePageMeta } from "../../hooks/use-page-meta";
+import { siteConfig } from "../../lib/site-config";
 
 function Home() {
+    usePageMeta({ description: siteConfig.description });
+
     return (
         <>
             <Hero />

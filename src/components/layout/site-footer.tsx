@@ -2,9 +2,10 @@ import { Link } from "react-router-dom";
 import { navigation, siteConfig } from "../../lib/site-config";
 import { BrandLogo } from "../common/brand-logo";
 
-export function SiteFooter() {
-    const year = new Date().getFullYear();
+// Calculado uma vez, fora do componente (o React prefere que o desenho seja "puro").
+const year = new Date().getFullYear();
 
+export function SiteFooter() {
     return (
         <footer className="border-t border-white/10 bg-ink text-ink-foreground">
             <div className="section-shell grid gap-10 py-14 md:grid-cols-3">
@@ -49,10 +50,16 @@ export function SiteFooter() {
             </div>
 
             <div className="border-t border-white/10 py-6">
-                <p className="section-shell text-xs text-ink-muted">
-                    © {year} {siteConfig.name}. Todos os direitos reservados.
-                </p>
+                <div className="section-shell flex flex-col gap-2 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">
+                    <p>
+                        © {year} {siteConfig.name}. Todos os direitos reservados.
+                    </p>
+                    <Link to="/politica-de-privacidade" className="transition-colors hover:text-primary">
+                        Política de Privacidade
+                    </Link>
+                </div>
             </div>
-        </footer>
+
+        </footer >
     );
 }
