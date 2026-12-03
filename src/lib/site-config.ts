@@ -31,6 +31,9 @@ export const siteConfig = {
   professionalRegistration: "CRC-XX 000000/O (dado provisório)",
 };
 
+/** Vira false sozinha quando o número real for colocado em siteConfig. */
+export const WHATSAPP_IS_PLACEHOLDER = siteConfig.whatsappNumber.startsWith("5500000");
+
 export type NavItem = { label: string; to: string };
 
 export const navigation: NavItem[] = [

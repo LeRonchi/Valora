@@ -1,3 +1,4 @@
+import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
 
 import { siteConfig } from "../lib/site-config";
@@ -21,12 +22,24 @@ function setMeta(attr: "name" | "property", key: string, content: string) {
 }
 
 export function usePageMeta({ title, description }: PageMeta) {
+    const { pathname } = useLocation();
+
     useEffect(() => {
         const fullTitle = title ? `${title} | ${siteConfig.name}` : siteConfig.name;
+        const url = `${window.location.origin}${pathname}`;
 
         document.title = fullTitle;
         setMeta("name", "description", description);
         setMeta("property", "og:title", fullTitle);
         setMeta("property", "og:description", description);
-    }, [title, description]);
+        setMeta("property", "og:url", url);
+
+        let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+        if (!canonical) {
+            canonical = document.createElement("link");
+            canonical.setAttribute("rel", "canonical");
+            document.head.appendChild(canonical);
+        }
+        canonical.setAttribute("href", url);
+    }, [title, description, pathname]);
 }
