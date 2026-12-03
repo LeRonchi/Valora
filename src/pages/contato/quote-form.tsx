@@ -22,10 +22,12 @@ const emptyValues: FormValues = {
   consent: false,
 };
 
+const UNSURE_OPTION = "Ainda não sei";
+
 // As opções vêm do baú: um novo serviço aparece aqui sozinho.
 const profileOptions = [
   ...serviceCategories.map((service) => service.title),
-  "Ainda não sei",
+  UNSURE_OPTION,
 ];
 
 const inputClasses =
@@ -92,7 +94,7 @@ export function QuoteForm() {
     if (Object.keys(foundErrors).length > 0) return;
 
     const url = buildWhatsAppUrl({
-      subject: values.profile,
+      subject: values.profile === UNSURE_OPTION ? undefined : values.profile,
       lines: [
         `Nome: ${values.name.trim()}`,
         values.message.trim() ? `Mensagem: ${values.message.trim()}` : "",
