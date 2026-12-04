@@ -48,20 +48,23 @@ pnpm preview	Mostra a versão gerada pelo build
 pnpm lint	Procura erros de código com o oxlint
 Estrutura do projeto
 public/
-├── favicon.svg
+├── favicon.svg                   # Monograma VC
 ├── icons.svg
+├── og-image.png                  # Imagem de prévia do link (WhatsApp, redes)
+├── logo/                         # Logotipos em SVG (cabeçalho, horizontais, monograma)
 ├── robots.txt                    # Libera os buscadores e aponta o sitemap
 └── sitemap.xml                   # Lista das páginas do site
 
 src/
 ├── components/
 │   ├── common/
-│   │   ├── brand-logo.tsx
+│   │   ├── brand-logo.tsx       # Logotipo (imagem SVG)
 │   │   ├── button.tsx            # Botão ou link com aparência de botão
 │   │   ├── button-styles.ts      # Classes compartilhadas pelos botões
 │   │   ├── founder-card.tsx
 │   │   ├── section-heading.tsx
 │   │   ├── service-card.tsx
+│   │   ├── structured-data.tsx   # Dados estruturados (JSON-LD) da home, lidos do site-config
 │   │   └── whatsapp-button.tsx   # Abre o WhatsApp com mensagem pronta
 │   ├── layout/
 │   │   ├── floating-whatsapp-button.tsx  # Botão fixo no canto da tela
@@ -115,8 +118,8 @@ Estes itens ainda são provisórios e precisam ser trocados pelos dados reais:
 [ ] Nomes, formação e experiência das fundadoras
 [ ] Razão social e CNPJ na política de privacidade
 [ ] Revisão profissional do texto da política de privacidade
-[ ] Favicon da Valora (hoje é o padrão do Vite)
 [ ] Domínio real em public/sitemap.xml e public/robots.txt (hoje valoracontabilidade.exemplo.com)
+[ ] Domínio real nas tags og:url e og:image do index.html (hoje o endereço de teste da Vercel)
 
 Enquanto o número de WhatsApp for o provisório (começa com 5500000), o site mostra um aviso no console do navegador (F12 → aba Console). O aviso some sozinho quando o número real é colocado. Não divulgue o link antes de trocar os dados.
 
@@ -153,7 +156,11 @@ Andamento
 [x] Botão flutuante de WhatsApp em todas as páginas
 [x] robots.txt e sitemap.xml
 [x] canonical e og:url por página
+[x] Logotipo da Valora (cabeçalho, rodapé e favicon)
+[x] Imagem de prévia do link e tags og:image
+[x] Dados estruturados (JSON-LD) na home
+[x] Regra de redirecionamento e versão de teste publicada na Vercel
 [ ] Dados reais da Valora
-[ ] Imagem de prévia e domínio definitivo
-[ ] Regra de redirecionamento da hospedagem
-[ ] Publicação
+[ ] Domínio definitivo
+[ ] Revisão final no celular
+[ ] Divulgação

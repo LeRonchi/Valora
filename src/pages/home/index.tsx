@@ -1,3 +1,4 @@
+import { StructuredData } from "../../components/common/structured-data";
 import { FaqSection } from "./faq-section";
 import { FinalCta } from "../../components/sections/final-cta";
 import { FoundersSection } from "./founders-section";
@@ -12,6 +13,7 @@ function Home() {
 
     return (
         <>
+            <StructuredData />
             <Hero />
             <ServicesPreview />
             <WhyValora />
